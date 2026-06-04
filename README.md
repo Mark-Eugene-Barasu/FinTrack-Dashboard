@@ -16,5 +16,5 @@ A production-ready financial tracking application built entirely with vanilla Ja
 - **Data Rendering Canvas:** Chart.js via CDN
 
 ## 💾 Local Setup Instructions
-1. Clone the project locally: `git clone https://github.com`
+1. Clone the project locally: `git clone https://github.com/Mark-Eugene-Barasu/FinTrack-Dashboard`
 2. Open `index.html` inside any browser instance or spin it up using a local live server extension.
