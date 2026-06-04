@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Enterprise Budget Dashboard</title>
+        <link rel="stylesheet" href="css/styles.css">
+        <!-- Chart.js CDN via jsDelivr -->
+        <script src="https://jsdelivr.net" defer></script>
+        <!-- Your Modular Scripts -->
+        <script src="js/api.js" defer></script>
+        <script src="js/utils.js" defer></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/chart-config.js" defer></script>
+        <script src="js/app.js" defer></script>
+    </head>
+
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <h1>FinTrack</h1>
+            <span class="brand-tag">Budget Dashboard</span>
+        </div>
+        <div class="header-controls">
+            <!-- Live Currency Dropdown Selector -->
+            <select id="currency-select">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="ZAR">ZAR (R)</option>
+            </select>
+            <!-- Theme Toggle Icon Button -->
+            <button id="theme-toggle" aria-label="Toggle Theme">🌙</button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <h2>FinTrack</h2>
+            <nav>
+                <ul>
+                    <li class="active">Dashboard</li>
+                    <li>Analytics</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <section class="hero-summary reveal revealed" aria-label="Currency summary">
+
+
+                <div class="hero-left">
+                    <div class="hero-title">Financial Overview</div>
+                    <div class="hero-subtitle" id="currency-status">Base: USD</div>
+                </div>
+                <div class="hero-right">
+                    <div class="pill">Personal • Local • Instant</div>
+                </div>
+
+            </section>
+
+            <!-- Metrics Cards Row -->
+            <section class="metrics-grid" aria-label="Summary metrics">
+                <div class="card card-total reveal" style="--stagger: 0">
+                    <h3>Total Balance</h3>
+                    <p id="total-balance">$0.00</p>
+                </div>
+                <div class="card card-income reveal" style="--stagger: 1">
+                    <h3>Income</h3>
+                    <p id="total-income">$0.00</p>
+                </div>
+                <div class="card card-expense reveal" style="--stagger: 2">
+                    <h3>Expenses</h3>
+                    <p id="total-expense">$0.00</p>
+                </div>
+            </section>
+
+
+            <!-- Interactive Work Area Split -->
+            <section class="workspace-grid" aria-label="Workspace">
+                <!-- Transaction Form & List -->
+                <div class="panel data-panel reveal" style="--stagger: 3">
+                    <h3>Add Transaction</h3>
+                    <form id="transaction-form">
+                        <input type="text" id="desc" placeholder="Description" required>
+                        <input type="number" id="amount" placeholder="Amount" step="0.01" required>
+                        <select id="type">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <button type="submit">Log Transaction</button>
+                    </form>
+
+                    <h3>Recent Transactions</h3>
+                    <ul id="transaction-list"></ul>
+                </div>
+
+                <!-- Visual Chart Canvas -->
+                <div class="panel data-panel reveal" style="--stagger: 4">
+                    <!-- ... form and intermediate content ... -->
+                    <div class="panel-toolbar">
+                        <h3>Recent Transactions</h3>
+                        <button id="export-csv-btn" class="export-btn">Export CSV</button>
+                    </div>
+                    <canvas id="expenseChart" class="chart-container"></canvas>
+                </div>
+
+
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
