@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" width="220" height="200">
+  <defs>
+    <linearGradient id="rentGrad2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#26A69A"/>
+      <stop offset="100%" stop-color="#43A047"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- House -->
+  <path d="M40 110 L110 50 L180 110 L180 150 L40 150 Z" fill="url(#rentGrad2)" opacity="0.2"/>
+  <path d="M40 110 L110 50 L180 110 L180 150 L40 150 Z" fill="none" stroke="url(#rentGrad2)" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="95" y="120" width="30" height="30" fill="url(#rentGrad2)"/>
+  <rect x="102" y="135" width="6" height="6" fill="white" rx="1"/>
+  
+  <!-- Key -->
+  <circle cx="60" cy="75" r="10" fill="none" stroke="url(#rentGrad2)" stroke-width="4"/>
+  <rect x="68" y="73" width="25" height="4" fill="url(#rentGrad2)"/>
+  <rect x="88" y="70" width="4" height="6" fill="url(#rentGrad2)"/>
+  <rect x="84" y="73" width="4" height="6" fill="url(#rentGrad2)"/>
+  
+  <!-- Dollar sign -->
+  <text x="165" y="85" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="url(#rentGrad2)">$</text>
+  
+  <!-- Text -->
+  <text x="110" y="180" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#1B5E20" text-anchor="middle" letter-spacing="3">RENT</text>
+</svg>

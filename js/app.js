@@ -127,6 +127,22 @@ document.addEventListener('DOMContentLoaded', async () => {
             chip.className = `tx-amount-chip ${t.type === 'income' ? 'tx-income' : 'tx-expense'}`;
             chip.textContent = `${prefix}${formatCurrency(t.amount)}`;
 
+            if (t.type === 'expense') {
+                const icon = document.createElement('img');
+                icon.className = 'tx-category-icon';
+                icon.alt = t.category ? `${t.category} icon` : 'category icon';
+
+                const cat = (t.category || 'food').toLowerCase();
+                const iconMap = {
+                    food: 'food.svg',
+                    rent: 'rent.svg',
+                    entertainment: 'entertainment.svg'
+                };
+                icon.src = `assets/icons/${iconMap[cat] || 'food.svg'}`;
+
+                meta.appendChild(icon);
+            }
+
             meta.appendChild(chip);
             main.appendChild(desc);
             main.appendChild(meta);
@@ -156,11 +172,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         e.preventDefault();
 
         const inputAmount = parseFloat(amountInput.value);
+        const categorySelect = document.getElementById('category');
+        const selectedCategory = categorySelect ? categorySelect.value : 'food';
+
         const newTransaction = {
             id: Date.now(),
             description: descInput.value.trim(),
             amount: safeNormalizeToUSD(inputAmount, currentCurrency),
-            type: typeInput.value
+            type: typeInput.value,
+            category: selectedCategory
         };
 
         transactions.push(newTransaction);

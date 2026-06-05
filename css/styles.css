@@ -390,6 +390,14 @@ li {
     border-bottom: 1px solid var(--border-color);
 }
 
+.tx-category-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 6px;
+    opacity: 0.92;
+}
+
 .tx-main {
     display: flex;
     align-items: center;

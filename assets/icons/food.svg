@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" width="200" height="180">
+  <defs>
+    <linearGradient id="foodGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF8A65"/>
+      <stop offset="100%" stop-color="#E53935"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Plate -->
+  <circle cx="100" cy="55" r="40" fill="#FFF3E0" stroke="url(#foodGrad)" stroke-width="4"/>
+  <circle cx="100" cy="55" r="30" fill="url(#foodGrad)" opacity="0.3"/>
+  
+  <!-- Burger/Bowl -->
+  <ellipse cx="100" cy="55" rx="22" ry="12" fill="url(#foodGrad)"/>
+  <ellipse cx="100" cy="62" rx="22" ry="6" fill="#8D6E63"/>
+  
+  <!-- Fork -->
+  <rect x="45" y="30" width="4" height="40" rx="2" fill="#B0BEC5"/>
+  <path d="M42 28 h10 m-8 4 h6 m-8 4 h6" stroke="#B0BEC5" stroke-width="3" stroke-linecap="round"/>
+  
+  <!-- Knife -->
+  <rect x="151" y="32" width="4" height="36" rx="2" fill="#B0BEC5"/>
+  <path d="M151 28 l4 -4 l4 4" fill="#B0BEC5"/>
+  
+  <!-- Text -->
+  <text x="100" y="140" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#D84315" text-anchor="middle" letter-spacing="2">FOOD</text>
+</svg>
